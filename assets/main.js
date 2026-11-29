@@ -44,6 +44,35 @@
     window.addEventListener("resize", updateProgress);
     updateProgress();
 
+    // Reveal only media that is actually available on this public site.
+    const mediaContainer = document.getElementById("hardware-media");
+    const mediaPending = document.getElementById("hardware-media-pending");
+    if (mediaContainer && mediaPending) {
+      const items = [
+        { id: "hardware-video-template", url: "./assets/hardware-test-10-of-10.mp4", type: "video/" },
+        { id: "hardware-results-template", url: "./assets/hardware-test-results.png", type: "image/" }
+      ];
+      Promise.all(items.map(async item => {
+        const template = document.getElementById(item.id);
+        if (!template) return null;
+        try {
+          const response = await fetch(item.url, { method: "HEAD", cache: "no-cache" });
+          const contentType = response.headers.get("content-type") || "";
+          if (!response.ok || (!contentType.startsWith(item.type) && !contentType.includes("octet-stream"))) return null;
+          return template.content.cloneNode(true);
+        } catch (_) { return null; }
+      })).then(fragments => {
+        let count = 0;
+        fragments.forEach(fragment => {
+          if (!fragment) return;
+          mediaContainer.appendChild(fragment);
+          count++;
+        });
+        if (count === items.length) mediaPending.hidden = true;
+        else if (count > 0) mediaPending.textContent = "Additional hardware practice media coming soon.";
+      });
+    }
+
     const links = [...document.querySelectorAll("[data-rail]")];
     if ("IntersectionObserver" in window && links.length) {
       const observer = new IntersectionObserver(entries => {
