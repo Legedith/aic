@@ -58,8 +58,9 @@ What I took away
 4.  Sim is a rehearsal, not the show. The click, the cable and the contact physics all changed on hardware. Removing simulator workarounds made my system better.
 5.  Domain expertise matters less than it used to, but management matters more. I did all of this on a personal plan. Imagine what a team with real resources could do. You no longer have to be an expert in a field to get close to the top of it, if you're good at directing AI.
 A reusable robotics engineering harness
-I've been extracting the engineering process behind this challenge into a reusable harness, so that others can use the same approach to tackle problems in robotics and industrial automation. The idea isn't to give everyone my cable-insertion solution. It's to give them a way to build their own engineering system: one that learns an unfamiliar domain, designs experiments, validates changes, records what worked, and improves its own ability to solve the problem.
-Robotics research harness on GitHub (coming soon): https://github.com/Legedith/robotics-research-harness
+I've extracted the engineering process behind this challenge into Robotics Harness, a reusable toolkit for coding agents tackling robotics and industrial automation problems. The idea isn't to give everyone my cable-insertion solution. It's to give them a way to investigate unfamiliar systems, design controlled experiments, validate changes, and retain evidence that other agents and engineers can build on.
+The first version includes five specialist roles, offline diagnostics, a reproducible experiment runner, matched studies, and an evidence console. It comes with three worked examples covering mobile localization, contact replay, and simulated dynamics. It is designed for offline and simulation research; physical robot operation remains under the operator's control.
+Robotics Harness on GitHub: https://github.com/Legedith/robotics-research-harness
 A big thank you to Intrinsic and Open Robotics for running a challenge this ambitious, and for letting a laptop from 2018 show up to it.
 Appendix: how the Phase 2 system worked
 The design rule was to reduce uncertainty step by step and use the sensor that suits each stage: cameras for where things are, force sensing for the last few millimeters.
