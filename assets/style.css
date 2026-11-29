@@ -359,3 +359,58 @@ img { display: block; max-width: 100%; }
   .theme-toggle { top: 14px; right: 21px; }
   .hero { padding-top: 91px; }
 }
+
+/* Hardware practice evidence and reusable-harness release link. */
+.hardware-evidence {
+  margin: 35px 0 39px;
+  padding: clamp(18px, 3vw, 27px);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+}
+.evidence-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 15px;
+  row-gap: 5px;
+  color: var(--muted);
+  font: 400 11px/1.5 var(--mono);
+}
+.evidence-heading > span:first-child { color: var(--accent); letter-spacing: .08em; }
+.evidence-heading > strong { color: var(--text); font: 400 39px/1.15 var(--serif); letter-spacing: -.045em; }
+.hardware-media { display: grid; gap: 24px; }
+.hardware-media:not(:empty) { margin-top: 20px; }
+.evidence-figure { margin: 0; min-width: 0; }
+.evidence-figure video, .evidence-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #0c1115;
+  border: 1px solid var(--line);
+}
+.evidence-figure figcaption { margin-top: 10px; color: var(--muted); font: 400 11px/1.6 var(--mono); }
+.evidence-image-link { display: block; }
+.article-body .chapter .media-pending {
+  color: var(--muted);
+  font: 400 12px/1.6 var(--sans);
+  margin: 14px 0 0;
+}
+.media-pending[hidden] { display: none; }
+.article-body .chapter .harness-release { margin: 0 0 32px; font-size: 14px; }
+.harness-release a { color: var(--accent); text-underline-offset: 4px; font-weight: 600; }
+.release-status {
+  display: inline-block;
+  margin-left: 8px;
+  font: 400 10px/1.6 var(--mono);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+@media(max-width:550px) {
+  .hardware-evidence { margin: 27px 0 32px; }
+  .evidence-heading { column-gap: 10px; }
+  .evidence-heading > strong { font-size: 33px; }
+  .evidence-figure figcaption { font-size: 10px; }
+}
