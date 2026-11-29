@@ -134,6 +134,23 @@
 <p>In one SFP attempt, the logs recorded over 300 stalls while the plug sat at the same shallow depth, and the search I'd designed only started about three seconds before the time limit. The robot was constantly busy and getting nowhere. I called it a liveness problem, and fixing it meant looking at progress as measured depth, not just at forces.</p>
 <h3>Ten insertions, and the limits of certainty</h3>
 <p>By my third-to-last hardware run, my plugs were reliably arriving at the port even with different board layouts, and I was getting passive insertions that nearly went in. After the double-click fix and a few more rounds, my final hardware run did all ten insertions on the first try. That was five runs with two connectors each. Eight were perfect, with zero gap. The other two were off by about 0.5 mm and 1.5 mm, well inside the three-millimeter margin.</p>
+<div class="hardware-evidence" aria-label="Last hardware practice session">
+  <div class="evidence-heading"><span>HARDWARE TEST</span><strong>10 / 10</strong><span>First-attempt insertions</span></div>
+  <div id="hardware-media" class="hardware-media"></div>
+  <p class="media-pending" id="hardware-media-pending">Hardware test video and insertion-results screenshot coming soon.</p>
+  <template id="hardware-video-template">
+    <figure class="evidence-figure">
+      <video controls playsinline preload="metadata" src="./assets/hardware-test-10-of-10.mp4" aria-label="Video of my final hardware practice session">Your browser does not support embedded video. <a href="./assets/hardware-test-10-of-10.mp4">Download the video.</a></video>
+      <figcaption>Video from the last hardware practice session, separate from the official evaluation.</figcaption>
+    </figure>
+  </template>
+  <template id="hardware-results-template">
+    <figure class="evidence-figure">
+      <a class="evidence-image-link" href="./assets/hardware-test-results.png" target="_blank" rel="noopener noreferrer" aria-label="Open the full-resolution hardware test results screenshot"><img src="./assets/hardware-test-results.png" alt="Screenshot of the results for ten connector insertions during my final hardware practice session" loading="lazy" decoding="async"></a>
+      <figcaption>Hardware practice results. Open the screenshot to view it at full resolution.</figcaption>
+    </figure>
+  </template>
+</div>
 <p>That last hardware session gave me ten successful insertions out of ten, so I entered the final evaluation with high expectations. I didn't get the same 10 out of 10 during official scoring, and finished 8th. That's a reality of robotics: a system can work exceptionally well in testing and still behave differently when evaluated. Calibration, perception and contact dynamics all introduce uncertainty. My leading hypothesis is camera calibration drift. My solution relied heavily on accurate poses from the Intrinsic Vision Model, so a small shift in calibration could affect everything downstream. But that's a hypothesis, not a confirmed explanation.</p>
 <p>Two teams reached 100% success in the final stage. Team Flex from the USA won, and TCS-PLGRM from India took second place. Flex used a lateral swinging motion for SC insertion that lets the connector self-align with the port. In hardware, that kind of detail decides things.</p>
 <p>I'll remember this experience for life. After years away from robotics, I came back not just to take part but to finish in the top ten in the world, with a shot at the top.</p>
@@ -146,6 +163,9 @@
 <li>Sim is a rehearsal, not the show. The click, the cable and the contact physics all changed on hardware. Removing simulator workarounds made my system better.</li>
 <li>Domain expertise matters less than it used to, but management matters more. I did all of this on a personal plan. Imagine what a team with real resources could do. You no longer have to be an expert in a field to get close to the top of it, if you're good at directing AI.</li>
 </ol>
+<h3 id="reusable-harness">A reusable robotics engineering harness</h3>
+<p>I've been extracting the engineering process behind this challenge into a reusable harness, so that others can use the same approach to tackle problems in robotics and industrial automation. The idea isn't to give everyone my cable-insertion solution. It's to give them a way to build their own engineering system: one that learns an unfamiliar domain, designs experiments, validates changes, records what worked, and improves its own ability to solve the problem.</p>
+<p class="harness-release"><a href="https://github.com/Legedith/robotics-research-harness" rel="noopener noreferrer" target="_blank">Robotics research harness on GitHub</a> <span class="release-status">Coming soon</span></p>
 <p>A big thank you to Intrinsic and Open Robotics for running a challenge this ambitious, and for letting a laptop from 2018 show up to it.</p>
 </section>
 <section class="chapter" id="appendix"><h2>Appendix: how the Phase 2 system worked</h2>
